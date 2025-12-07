@@ -1,8 +1,7 @@
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, Optional, Self
+from typing import TYPE_CHECKING, Self
 
-from circlez.cubyz.controller import Controller
 from circlez.cubyz.cubyz import Cubyz
 from circlez.cubyz.game_assets import GameAssets
 from circlez.cubyz.game_settings import GameSettings

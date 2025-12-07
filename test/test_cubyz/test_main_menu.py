@@ -16,7 +16,19 @@ def test_main_menu_start(cubyz: Cubyz) -> None:
         LaunchConfig({}),
         GameAssets([CopyAll()]),
         GameSettings({"playerName": "test"}),
-        GuiLayout({}),
+        GuiLayout(
+            {
+                "main": {
+                    "relPos0": {"ratio": 0},
+                    "relPos1": {"ratio": 0},
+                }
+            }
+        ),
         PregeneratedWorlds([]),
-    ) as scenario:
-        Controller().run(scenario)
+    ) as scenario, Controller(scenario) as controller:
+        controller.start_cubyz()
+
+        assert controller.wait_for_contains("Framebuffer: 1280, 720", timeout=10)
+        controller.wait_for_main_menu(timeout=10)
+
+        controller.stop_cubyz()

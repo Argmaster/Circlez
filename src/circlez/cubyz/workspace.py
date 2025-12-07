@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from contextlib import suppress
 import tempfile
 from dataclasses import dataclass
 from pathlib import Path
@@ -42,8 +43,13 @@ class Workspace:
         value: BaseException | None,
         tb: TracebackType | None,
     ) -> None:
-        return self.workspace_temporary_directory.__exit__(exc, value, tb)
+        with suppress(PermissionError):
+            self.workspace_temporary_directory.cleanup()
 
     @property
     def saves_directory(self) -> Path:
         return self.cubyz_directory / "saves"
+
+    @property
+    def log_file(self) -> Path:
+        return self.current_working_directory / "logs" / "latest.log"
