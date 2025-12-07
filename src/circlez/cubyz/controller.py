@@ -1,17 +1,16 @@
 from __future__ import annotations
 
-from contextlib import suppress
 import subprocess
 import time
-from types import TracebackType
 from typing import TYPE_CHECKING, Callable, Self
 
-import psutil
 import pyautogui
 
 from circlez.cubyz.images import SINGLEPLAYER_BUTTON_IMAGE
 
 if TYPE_CHECKING:
+    from types import TracebackType
+
     from pyscreeze import Box
 
     from circlez.cubyz.scenario import Scenario

@@ -45,7 +45,7 @@ class AdvancedGlob(TypedDict, total=False):
     case_sensitive: bool
 
 
-class GlobCopy(GameAssets):
+class GlobCopy(AssetRule):
     def __init__(self, globs: Iterable[str | AdvancedGlob]) -> None:
         def _(g: str | AdvancedGlob) -> AdvancedGlob:
             if isinstance(g, str):
@@ -68,9 +68,44 @@ class GlobCopy(GameAssets):
                     pattern=pattern, case_sensitive=case_sensitive
                 )
 
-            for path in iterator:
-                relative_path = path.relative_to(cubyz.assets)
+            for source_path in iterator:
+                relative_path = source_path.relative_to(cubyz.assets)
                 destination_path = workspace.assets_directory / relative_path
-                shutil.copytree(
-                    path.as_posix(), destination_path.as_posix(), dirs_exist_ok=True
-                )
+                if source_path.is_file():
+                    destination_path.parent.mkdir(parents=True, exist_ok=True)
+                    shutil.copyfile(source_path.as_posix(), destination_path.as_posix())
+                else:
+                    shutil.copytree(
+                        source_path.as_posix(),
+                        destination_path.as_posix(),
+                        dirs_exist_ok=True,
+                    )
+
+
+MINIMAL_ASSET_GLOBS = (
+    "cubyz/star.png",
+    "cubyz/logo.icns",
+    "cubyz/logo.png",
+    "cubyz/default_background.png",
+    "cubyz/ui",
+    "cubyz/tools/pickaxe.*",
+    "cubyz/shaders",
+    "cubyz/sbb",
+    "cubyz/fonts",
+    "cubyz/entity",
+    # Minimal blocks required by biomes
+    "cubyz/blocks/**/grass.*",
+    "cubyz/blocks/**/soil.*",
+    "cubyz/blocks/**/gravel.*",
+    "cubyz/blocks/**/slate.*",
+    "cubyz/blocks/**/cobblestone.*",
+    # Required by engine
+    "cubyz/blocks/textures/dither",
+    "cubyz/blocks/textures/breaking",
+    # Minimal biomes - one cave, one surface
+    "cubyz/biomes/flatland.zig.zon",
+    "cubyz/biomes/cave/cave.zig.zon",
+    # Minimal music
+    "cubyz/music/TotalDemented/Cubyz.ogg",
+    "cubyz/music/TotalDemented/heart-of-the-beast.ogg",
+)
